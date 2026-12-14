@@ -1,0 +1,118 @@
+# Numbers that do not belong to any one company. A target file can override any of them.
+# Every number is {value: ..., source: ...}. A source is a URL, "assumed: why" or "scenario".
+
+workload:
+  users:        {value: 20000, source: scenario}
+  speed_tok_s:  {value: 200,   source: scenario}
+
+baseline_rack:
+  name: GB300 NVL72
+  power_kw:  {value: 135,     source: "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"}
+  price_usd: {value: 4230000, source: "https://kismetlabs.xyz/blog/gpu-purchase-tco-model/"}
+  pue:       {value: 1.14,    source: "https://kismetlabs.xyz/blog/gpu-platform-choice/"}
+
+economics:
+  life_years:      {value: 5,    source: "https://kismetlabs.xyz/blog/gpu-purchase-tco-model/"}
+  utilization:     {value: 0.70, source: "https://kismetlabs.xyz/blog/gpu-purchase-tco-model/"}
+  energy_usd_mwh:  {value: 70,   source: "https://kismetlabs.xyz/blog/gpu-purchase-tco-model/"}
+
+# Rack power parts, for model 4.
+power:
+  shelf_name: 33 kW ORv3 HPR power shelf
+  shelf_kw_n0:  {value: 33,    source: "https://www.advancedenergy.com/getmedia/94323236-079b-43cd-9572-a3f3fcb7afeb/ENG-datasheet-50V-33kW-1OU-ORV3-HPR-Power-Shelves-10-26-Logo-without-R.pdf"}
+  shelf_kw_n1:  {value: 27.5,  source: "https://www.advancedenergy.com/getmedia/94323236-079b-43cd-9572-a3f3fcb7afeb/ENG-datasheet-50V-33kW-1OU-ORV3-HPR-Power-Shelves-10-26-Logo-without-R.pdf"}
+  shelf_kw_nn:  {value: 16.5,  source: "https://www.advancedenergy.com/getmedia/94323236-079b-43cd-9572-a3f3fcb7afeb/ENG-datasheet-50V-33kW-1OU-ORV3-HPR-Power-Shelves-10-26-Logo-without-R.pdf"}
+  bus_volts:    {value: 50,    source: "https://www.advancedenergy.com/en-us/products/ac-dc-power-supply-units/power-shelves/orv3-high-power-rack-(hpr)/orv3-hpr-power-shelf/"}
+  busbar_amps:  {value: [300, 600, 1400, 1900], source: "https://www.vertiv.com/4a453f/globalassets/shared/vertiv-ocprack_data-sheet_emea_english_sl-80495_rev0426.pdf"}
+  efficiency:   {value: 0.975, source: "assumed: the shelf page says up to 98 percent peak"}
+  path_mohm:    {value: 0.1,   source: "assumed: shared busbar path resistance, as in the simulation post"}
+  step_fraction: {value: 0.5,  source: "assumed: share of rack power that drops in a synchronized step, as in the load-transient post"}
+  step_period_s: {value: 1.5,  source: "assumed: as in the load-transient post"}
+  step_duty:     {value: 0.73, source: "assumed: as in the load-transient post"}
+  high_volts:   {value: 800,   source: "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/"}
+  low_volt_limit_kw: {value: 200, source: "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/"}
+
+# Failures and repair, for models 7 and 8. Rates are from one H100 training fleet and are applied to any chip.
+reliability:
+  chip_failures_per_year: {value: 0.101, source: "https://arxiv.org/abs/2407.21783"}      # 58.7% of 419 interruptions, 16,384 GPUs, 54 days
+  server_failures_per_year: {value: 0.175, source: "https://arxiv.org/abs/2407.21783"}    # host parts (21) and unplanned maintenance (32), 2,048 servers, 54 days
+  repair_hours_spare_on_site: {value: 4, source: "assumed: technician on shift, part on the shelf"}
+  repair_hours_vendor_return: {value: 72, source: "assumed: part goes back to the vendor"}
+  vendor_return_share: {value: 0.3, source: "assumed: share of failures with no spare part on site"}
+  full_capacity_target: {value: 0.99, source: scenario}                                   # share of time every group the fleet needs is up
+  group_chips: {value: [1, 8, 16, 64], source: scenario}                                  # chips that must all be up to serve one copy of a model
+  fleet_racks: {value: 100, source: scenario}
+  rate_multipliers: {value: [1, 2, 5], source: scenario}                                  # 5x is about what OPT-175B saw (over 100 of its 124 servers cycled out in two months), https://arxiv.org/abs/2205.01068
+
+# Coolant loop, for model 6. PG25 is water with 25% propylene glycol.
+coolant:
+  liquid_share: {value: 0.8, source: "assumed: share of rack heat taken by cold plates; the rest stays in the air"}
+  rise_k:       {value: 10,  source: "assumed: coolant temperature rise across the rack at design load"}
+  density:      {value: 1020, source: "assumed: PG25 near 35 C, handbook value"}
+  cp_kj_kgk:    {value: 3.9,  source: "assumed: PG25 near 35 C, handbook value"}
+  viscosity:    {value: 0.0018, source: "assumed: PG25 near 35 C, handbook value, Pa s"}
+  rack_drop_kpa: {value: 124, source: "https://www.electronics-cooling.com/?p=36853"}   # 89.6 server plus 34.5 rack hoses and fittings
+  header_mm:    {value: 102.3, source: "assumed: 4 inch steel row header"}
+  header_m:     {value: 50,  source: "assumed: supply plus return length"}
+  roughness_mm: {value: 0.045, source: "assumed: commercial steel"}
+  cdu_name: Vertiv XDU 1350
+  cdu_kw:       {value: 1368, source: "https://www.vertiv.com/49eddf/globalassets/shared/vertiv-xdu-4501350-br-en-na-sl-70808-web.pdf"}  # at 4 K approach
+  cdu_lpm:      {value: 1800, source: "https://www.vertiv.com/49eddf/globalassets/shared/vertiv-xdu-4501350-br-en-na-sl-70808-web.pdf"}  # dual pump running in the N+1 mode (three pumps, one spare); 1,200 L/min is the single-pump maximum
+  cdu_kpa:      {value: 198,  source: "https://www.vertiv.com/49eddf/globalassets/shared/vertiv-xdu-4501350-br-en-na-sl-70808-web.pdf"}  # 1.98 bar external pressure at that flow
+  cdu_lpm_all_pumps: {value: 1800, source: "https://www.vertiv.com/49eddf/globalassets/shared/vertiv-xdu-4501350-br-en-na-sl-70808-web.pdf"}
+  air_rise_k:   {value: 15,  source: "assumed: air temperature rise through the rack, as in the brief"}
+
+# The comparison plot (compare.py). Everything is measured against the baseline_rack above.
+versus_nvidia:
+  tray_gpus:        {value: 4,   source: "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"}  # the unit that is swapped
+  switch_margin:    {value: 0.20, source: "assumed: a buyer moves off NVIDIA only for at least this much lower cost per token"}
+  pue_air:          {value: 1.30, source: "assumed: air-cooled hall"}
+  pue_liquid:       {value: 1.14, source: "https://kismetlabs.xyz/blog/gpu-platform-choice/"}
+  pue_immersion:    {value: 1.07, source: "https://arxiv.org/abs/2205.04257"}   # Alibaba immersion deployment reported there
+  # How many more tokens per dollar GB300 NVL72 gives than the older system a vendor compared against.
+  # One workload each from InferenceX; it moves a lot by model and speed.
+  gb300_over:
+    H200: {value: 1.78, source: "https://inferencex.semianalysis.com/compare-per-dollar/minimax-m27-gb300-vs-h200"}   # MiniMax M2.7, 62 tok/s/user
+    B200: {value: 1.28, source: "https://inferencex.semianalysis.com/compare-per-dollar/glm-5-1-gb300-vs-b200"}      # GLM 5, 67 tok/s/user
+    B300: {value: 1.23, source: "https://inferencex.semianalysis.com/compare-per-dollar/minimax-m27-gb300-vs-b300"}  # MiniMax M2.7, 62 tok/s/user
+
+# Chip-to-chip network, for model 3. The model split is a 70B-class dense model; the link is the measured B200 one,
+# used for every chip because no vendor here publishes its own collective latency. The default is the in-switch-reduction case, the best one.
+network:
+  layers:      {value: 80,   source: "assumed: 70B-class model"}
+  hidden:      {value: 8192, source: "assumed: 70B-class model"}
+  bytes:       {value: 2,    source: "assumed: 16-bit activations"}
+  batch:       {value: 64,   source: scenario}                   # requests decoded together
+  group_chips: {value: 8,    source: scenario}                   # chips sharing one model copy
+  link_gb_s:   {value: 900,  source: "https://arxiv.org/abs/2606.05951"}   # NVLink 5, per GPU per direction, nominal
+  # Both pairs are from one measurement on 8 B200 GPUs. In-switch reduction (NCCL NVLS): 8.8 us at 64 KiB, 479 GB/s on large messages.
+  # Ring: 24.0 us at 64 KiB, 398 GB/s. Efficiency is that bandwidth against the nominal link for a ring all-reduce, 2(n-1)/n.
+  latency_us:  {value: 8.8,  source: "https://arxiv.org/abs/2606.05951"}
+  efficiency:  {value: 0.93, source: "https://arxiv.org/abs/2606.05951"}
+  ring_latency_us:  {value: 24.0,  source: "https://arxiv.org/abs/2606.05951"}
+  ring_efficiency:  {value: 0.774, source: "https://arxiv.org/abs/2606.05951"}
+
+# Serviceability, for model 8. No public repair times exist, so every minute here is an assumption.
+serviceability:
+  response_min:  {value: 90,  source: "assumed: alert to a technician at the rack"}
+  diagnose_min:  {value: 30,  source: "assumed: find the failed part"}
+  drain_min:     {value: 10,  source: "assumed: move work off the server"}
+  burn_in_min:   {value: 30,  source: "assumed: test before the server takes work again"}
+  vendor_wait_h: {value: 68,  source: "assumed: extra wait when the part has to come from the vendor"}
+  # [part, interruptions in the Llama 3 run, hands-on minutes in a cabled server, minutes with a cable-free tray]
+  accelerator:   {value: 246, source: "https://arxiv.org/abs/2407.21783"}
+  host_parts:    {value: 21,  source: "https://arxiv.org/abs/2407.21783"}       # NIC, SSD, power supply, chassis, I/O board, CPU, memory
+  reboot_only:   {value: 32,  source: "https://arxiv.org/abs/2407.21783"}       # unplanned host maintenance
+  swap_min_cabled: {value: {accelerator: 90, host_parts: 45, reboot_only: 0}, source: "assumed: open an air-cooled server, pull cables, swap, reseat"}
+  swap_min_tray:   {value: {accelerator: 20, host_parts: 15, reboot_only: 0}, source: "assumed: slide out a tray with blind-mate connectors"}
+
+# Airflow, for model 5. One server, front to back. Everything but the check figure is an assumption.
+airflow:
+  inlet_c:        {value: 25,   source: "assumed: cold aisle"}
+  preheat_k:      {value: 3,    source: "assumed: drives and host parts ahead of the accelerators"}
+  fan_pa:         {value: 500,  source: "assumed: server pressure drop at a 15 K air rise"}
+  fan_efficiency: {value: 0.45, source: "assumed: server fans and their drive"}
+  r_fixed:        {value: 0.05, source: "assumed: die to heatsink base, K/W"}
+  r_air:          {value: 0.07, source: "assumed: heatsink to air at the 15 K design flow, K/W"}
+  chip_limit_c:   {value: 85,   source: "assumed: highest chip temperature allowed"}
+  server_m:       {value: [0.447, 0.176, 0.8], source: "assumed: 4U box, width, height, depth in metres"}

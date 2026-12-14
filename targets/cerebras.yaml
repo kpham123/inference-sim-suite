@@ -1,0 +1,15 @@
+company: Cerebras
+product: CS-3
+read_on: "2026-12-11"
+compare:
+  label: Cerebras CS-3
+  versus: B200
+  cooling: liquid
+  chips_per_server: {value: 1, source: "assumed: one wafer per system is the unit that is swapped"}
+  kind: fixed
+  one_wafer: true        # the model split across chips and links in the network model does not describe it
+  status: "vendor claim: 1/3 lower cost and power, 21x faster end to end"
+  workload: "Llama 3 70B, 1,024 tokens in and 4,096 out"
+  # "1/3 lower cost" is 32% in the text, so 1/0.68. "1/3 lower power" for the same work is 1/(2/3).
+  points:
+    - {tpmw_x: 1.5, tpusd_x: 1.47, source: "https://www.cerebras.ai/blog/cerebras-cs-3-vs-nvidia-dgx-b200-blackwell"}

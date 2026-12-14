@@ -1,0 +1,15 @@
+company: Positron
+product: Atlas
+read_on: "2026-12-11"
+compare:
+  label: Positron Atlas
+  versus: H200
+  cooling: air
+  chips_per_server: {value: 8, source: "https://tech.yahoo.com/ai/articles/positron-ai-says-atlas-accelerator-163838902.html"}
+  speed: 280           # the Atlas page shows 280 tokens/s per user against 182 for the H200
+  kind: fixed
+  status: "vendor claim; shipping"
+  caveat: "Measured as one user's speed per dollar and per watt, which is not the throughput of a loaded system"
+  workload: "Llama 3.1 8B, BF16"
+  points:
+    - {speed: 280, tpmw_x: 4.54, tpusd_x: 3.08, source: "https://www.positron.ai/atlas"}

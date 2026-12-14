@@ -1,0 +1,58 @@
+company: SambaNova
+product: SambaRack SN50
+category: reconfigurable dataflow
+read_on: "2026-12-10"
+
+workload:
+  speed_tok_s: {value: 420, source: scenario}      # one of the two published points
+
+product_rack:
+  name: SambaRack SN50
+  cooling: air
+  chips:        {value: 16,  source: "https://sambanova.ai/blog/the-air-cooled-token-factory-intel-gpu-d-series-sambarack-sn50"}
+  power_kw:     {value: 20,  source: "https://sambanova.ai/blog/the-air-cooled-token-factory-intel-gpu-d-series-sambarack-sn50"}
+  hbm_gb_per_chip: {value: 64, source: "https://sambanova.ai/products/rdu-ai-chips"}
+  chips_per_node:  {value: 8,  source: "https://sambanova.ai/products/rdu-ai-chips"}
+  bw_tb_s_per_chip: {value: 1.8, source: "https://www.theregister.com/on-prem/2026/02/24/sambanova-raises-350m-with-intel-backing/4236798"}
+  pue:          {value: 1.30, source: "assumed: air-cooled hall"}
+
+# SemiAnalysis InferenceX chart reproduced by SambaNova: H200 prefill plus SN50 decode, MiniMax M2.5/2.7 230B,
+# FP8, 8K in / 1K out, with multi-token prediction. Values read off the image, good to a few percent.
+# Throughput there is input plus output tokens per chip, at 1 and 2 concurrent requests, so it says nothing about
+# a loaded rack. No tok_s_per_mw is given, and the model therefore sizes nothing.
+performance:
+  kind: points
+  source: "https://sambanova.ai/blog/semianalysis-benchmarks-sambarack-sn50-with-fast-inference-on-minimax-m2.7"
+  product:
+    - {speed: 420, total_tok_s_per_chip: 290, concurrent_requests: 2}
+    - {speed: 820, total_tok_s_per_chip: 228, concurrent_requests: 1}
+
+# The company's words, checked against the chart reading.
+vendor_statements:
+  - {says: "about 800 tokens/s per user at the fastest setting", check: product_max_speed, value: 800, tol: 0.05}
+  - {says: "second point at roughly 400 tokens/s per user", check: product_min_speed, value: 400, tol: 0.10}
+
+not_published:
+  - {field: "Throughput of a loaded rack, in tokens per second or per MW", effect: "no rack count or fleet power. Both speed points ran one or two requests at a time"}
+  - {field: "Rack price", effect: "no cost per token, no price at parity"}
+  - {field: "A base value for the GPU comparisons", effect: "ratios against B200 and B300 are published, but a ratio alone sizes nothing"}
+  - {field: "Maximum rack power", effect: "published figures run from 15 to 32 kW; the brief sizes 20 and 32"}
+  - {field: "Chip power", effect: "no split between chips and the rest of the rack"}
+  - {field: "Rack units and distribution voltage", effect: "the busbar layout is assumed"}
+
+compare:
+  label: SambaNova SN50
+  versus: B200
+  cooling: air
+  chips_per_server: {value: 8, source: "https://sambanova.ai/products/rdu-ai-chips"}
+  speed: 100           # between the two published points, so interpolated; 184 is where the B200 line ends
+  kind: per_chip
+  chip_kw:        {value: 1.25,  source: "https://sambanova.ai/blog/the-air-cooled-token-factory-intel-gpu-d-series-sambarack-sn50"}  # 20 kW over 16 chips
+  versus_chip_kw: {value: 1.79,  source: "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html"}              # DGX B200, 14.3 kW maximum over 8
+  price_per_kw_x: {value: 1.0,   source: "assumed: no public price; same price per kW as the NVIDIA system"}
+  status: "vendor claim, published at 33 and 184 tokens/s only"
+  caveat: "Uses SambaNova's typical 20 kW rack against the DGX B200's 14.3 kW maximum; at a 30 kW rack the lead at 50 tokens/s all but goes"
+  workload: "Llama 3.3 70B, 1K in 1K out"
+  points:
+    - {speed: 33,  per_chip_x: 1.0,  source: "https://sambanova.ai/press/sambanova-unveils-fastest-chip-for-agentic-ai-collaborates-with-intel-and-raises-350m"}
+    - {speed: 184, per_chip_x: 25.0, source: "https://sambanova.ai/press/sambanova-unveils-fastest-chip-for-agentic-ai-collaborates-with-intel-and-raises-350m"}

@@ -1,0 +1,17 @@
+company: AMD
+product: Instinct MI355X
+read_on: "2026-12-11"
+compare:
+  label: AMD MI355X
+  versus: GB300
+  cooling: liquid
+  chips_per_server: {value: 8, source: "assumed: eight accelerators per server"}
+  speed: 62
+  kind: points
+  status: "measured by InferenceX"
+  workload: "MiniMax M2.5/M2.7, 8K in 1K out, FP8"
+  # tokens/s per MW and dollars per million tokens, AMD over GB300, from the table on the page.
+  points:
+    - {speed: 43, tpmw_x: 0.447, tpusd_x: 0.674, source: "https://inferencex.semianalysis.com/compare/minimax-m27-gb300-vs-mi355x"}  # 2,247,388/5,025,439; $0.060/$0.089
+    - {speed: 62, tpmw_x: 0.436, tpusd_x: 0.677, source: "https://inferencex.semianalysis.com/compare/minimax-m27-gb300-vs-mi355x"}  # 1,501,464/3,447,521; $0.088/$0.13
+    - {speed: 81, tpmw_x: 0.596, tpusd_x: 0.895, source: "https://inferencex.semianalysis.com/compare/minimax-m27-gb300-vs-mi355x"}  # 1,039,561/1,744,352; $0.17/$0.19

@@ -1,0 +1,10 @@
+company: NVIDIA
+product: Vera Rubin NVL72 with Groq 3 LPX
+read_on: "2026-12-11"
+# NVIDIA's own offer for the fast end. Shown on the map as the thing to beat there; no price or power to model it.
+rival:
+  label: NVIDIA Rubin + LPX
+  speed: 400
+  claim: "up to 35× tokens/s per MW over GB200 NVL72, trillion-parameter models; NVIDIA's projection"
+  short: "35× GB200 tokens/MW (NVIDIA's projection)"
+  source: "https://developer.nvidia.com/blog/inside-nvidia-groq-3-lpx-the-low-latency-inference-accelerator-for-the-nvidia-vera-rubin-platform/"

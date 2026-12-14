@@ -1,0 +1,48 @@
+company: Normal Computing
+product: Kelvin rack
+category: compute-in-memory
+read_on: "2026-12-10"
+
+product_rack:
+  name: Kelvin rack
+  cooling: air
+  chips:        {value: 64,      source: "https://www.normalcomputing.com/hardware"}
+  memory_tb:    {value: 32,      source: "https://www.normalcomputing.com/hardware"}
+  peak_bw_tb_s: {value: 78.4,    source: "https://www.normalcomputing.com/hardware"}
+  power_kw:     {value: 40,      source: "https://www.normalcomputing.com/hardware"}
+  price_usd:    {value: 3000000, source: "assumed: no public price"}
+  pue:          {value: 1.30,    source: "assumed: air-cooled hall"}
+  servers:      {value: 8,       source: "https://www.normalcomputing.com/hardware"}
+  chip_tdp_w:   {value: 350,     source: "https://www.normalcomputing.com/hardware"}
+  rack_units:   {value: 42,      source: "https://www.normalcomputing.com/hardware"}
+  server_units: {value: 4,       source: "https://www.normalcomputing.com/hardware"}
+
+# Output tokens/s per MW against tokens/s per user.
+performance:
+  kind: curve            # curve: interpolate between plotted points. points: only the published speeds.
+  source: "https://www.normalcomputing.com/hardware"
+  mw_basis: "assumed: facility power; the chart does not say"
+  # SVG polyline coordinates as published, with the axis calibration that turns them into values.
+  pixel_axes: {x0_px: 64, x_ref_px: 320.6, x_ref_value: 200, y_ref_px: 76, y_ref_value: 10000000, px_per_decade: 70}
+  product_px:  "119.8,185.6 163.7,190.7 204.2,199.1 318.9,202.5 359,204.2 472.5,207.6 536.6,209.2 712.1,212.6 761.1,229.5"
+  baseline_px: "119.8,116.4 143.4,126.6 165.4,138.4 182.2,155.2 199.1,173.8 224.4,187.3 270.0,200.8 337.5,234.6 351.0,256.5 357.7,276.7"
+
+# What the vendor states in words (chart labels and accessibility text). The model must reproduce each one.
+vendor_statements:
+  - {says: "baseline falls below parity at about 160", check: ratio, speed: 160, value: 1.0, tol: 0.10}
+  - {says: "11x, bracket drawn at the end of the baseline curve, about 230", check: ratio, speed: baseline_end, value: 11, tol: 0.10}
+  - {says: "holds about 150K tokens/s per MW", check: product_level, speed: 160, value: 150000, tol: 0.10}
+  - {says: "holds about 150K tokens/s per MW", check: product_level, speed: 229, value: 150000, tol: 0.10}
+  - {says: "up to 540 tokens/s per user", check: product_max_speed, value: 540, tol: 0.02}
+
+# Words for build.py. Numbers in the draft come from the models; only judgment and sourced facts are written here.
+compare:
+  label: Normal Kelvin
+  versus: GB300
+  cooling: air
+  chips_per_server: {value: 8, source: "https://www.normalcomputing.com/hardware"}
+  speed: 200
+  kind: curve
+  status: "vendor chart; Kelvin is not in production yet"
+  caveat: "The chart does not say whether its megawatts are facility or IT power. Facility is assumed; if it is IT power, GB300 is slightly cheaper at 200 tokens/s"
+  workload: "model and context not named"

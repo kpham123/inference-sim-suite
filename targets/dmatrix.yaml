@@ -1,0 +1,8 @@
+company: d-Matrix
+product: Corsair
+read_on: "2026-12-11"
+# Not plotted: the claim names no model, GPU, speed, configuration or price, so any cost per token would be ours.
+listed:
+  label: d-Matrix Corsair + GPUs
+  claim: "claims 10× throughput per watt over GPUs alone; too little published to price"
+  source: "https://www.prnewswire.com/news-releases/d-matrix-and-gimlet-labs-to-deliver-10x-speed-ups-massive-power-efficiency-for-frontier-ai-workloads-302711887.html"

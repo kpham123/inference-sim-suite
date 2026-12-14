@@ -1,0 +1,326 @@
+{
+ "AIConfigurator": {
+  "passed": true,
+  "worst_error": {
+   "throughput": 0.071,
+   "time_per_token": 0.113,
+   "first_token": 0.825
+  },
+  "rows": [
+   {
+    "prompt": 1024,
+    "concurrency": 1,
+    "throughput": {
+     "predicted": 159.8,
+     "measured": 157.9,
+     "error": 0.012
+    },
+    "time_per_token": {
+     "predicted": 6.2,
+     "measured": 6.3,
+     "error": -0.014
+    },
+    "first_token": {
+     "predicted": 47.7,
+     "measured": 29,
+     "error": 0.645
+    }
+   },
+   {
+    "prompt": 1024,
+    "concurrency": 4,
+    "throughput": {
+     "predicted": 589.3,
+     "measured": 618.7,
+     "error": -0.048
+    },
+    "time_per_token": {
+     "predicted": 6.7,
+     "measured": 6.4,
+     "error": 0.051
+    },
+    "first_token": {
+     "predicted": 61.3,
+     "measured": 94,
+     "error": -0.348
+    }
+   },
+   {
+    "prompt": 1024,
+    "concurrency": 16,
+    "throughput": {
+     "predicted": 1951.8,
+     "measured": 2101.8,
+     "error": -0.071
+    },
+    "time_per_token": {
+     "predicted": 8.1,
+     "measured": 7.3,
+     "error": 0.113
+    },
+    "first_token": {
+     "predicted": 75.2,
+     "measured": 289,
+     "error": -0.74
+    }
+   },
+   {
+    "prompt": 1024,
+    "concurrency": 32,
+    "throughput": {
+     "predicted": 3338.5,
+     "measured": 3492.2,
+     "error": -0.044
+    },
+    "time_per_token": {
+     "predicted": 9.5,
+     "measured": 8.8,
+     "error": 0.08
+    },
+    "first_token": {
+     "predicted": 83.7,
+     "measured": 402,
+     "error": -0.792
+    }
+   },
+   {
+    "prompt": 1024,
+    "concurrency": 64,
+    "throughput": {
+     "predicted": 5068.7,
+     "measured": 5287.4,
+     "error": -0.041
+    },
+    "time_per_token": {
+     "predicted": 12.5,
+     "measured": 11.6,
+     "error": 0.081
+    },
+    "first_token": {
+     "predicted": 95.1,
+     "measured": 542,
+     "error": -0.825
+    }
+   },
+   {
+    "prompt": 8192,
+    "concurrency": 1,
+    "throughput": {
+     "predicted": 150.4,
+     "measured": 150.0,
+     "error": 0.003
+    },
+    "time_per_token": {
+     "predicted": 6.4,
+     "measured": 6.5,
+     "error": -0.011
+    },
+    "first_token": {
+     "predicted": 225.3,
+     "measured": 219,
+     "error": 0.029
+    }
+   },
+   {
+    "prompt": 8192,
+    "concurrency": 8,
+    "throughput": {
+     "predicted": 710.6,
+     "measured": 745.6,
+     "error": -0.047
+    },
+    "time_per_token": {
+     "predicted": 11.0,
+     "measured": 9.9,
+     "error": 0.106
+    },
+    "first_token": {
+     "predicted": 314.3,
+     "measured": 849,
+     "error": -0.63
+    }
+   },
+   {
+    "prompt": 8192,
+    "concurrency": 32,
+    "throughput": {
+     "predicted": 1288.2,
+     "measured": 1310.0,
+     "error": -0.017
+    },
+    "time_per_token": {
+     "predicted": 24.5,
+     "measured": 23.6,
+     "error": 0.037
+    },
+    "first_token": {
+     "predicted": 386.2,
+     "measured": 893,
+     "error": -0.568
+    }
+   }
+  ]
+ },
+ "BLIS": {
+  "passed": true,
+  "worst_error": {
+   "throughput": 0.143,
+   "time_per_token": 0.17,
+   "first_token": 0.322
+  },
+  "rows": [
+   {
+    "prompt": 1024,
+    "concurrency": 1,
+    "throughput": {
+     "predicted": 138.1,
+     "measured": 157.9,
+     "error": -0.125
+    },
+    "time_per_token": {
+     "predicted": 7.2,
+     "measured": 6.3,
+     "error": 0.144
+    },
+    "first_token": {
+     "predicted": 38.3,
+     "measured": 29,
+     "error": 0.322
+    }
+   },
+   {
+    "prompt": 1024,
+    "concurrency": 4,
+    "throughput": {
+     "predicted": 530.5,
+     "measured": 618.7,
+     "error": -0.143
+    },
+    "time_per_token": {
+     "predicted": 7.5,
+     "measured": 6.4,
+     "error": 0.166
+    },
+    "first_token": {
+     "predicted": 85.0,
+     "measured": 94,
+     "error": -0.096
+    }
+   },
+   {
+    "prompt": 1024,
+    "concurrency": 16,
+    "throughput": {
+     "predicted": 1830.9,
+     "measured": 2101.8,
+     "error": -0.129
+    },
+    "time_per_token": {
+     "predicted": 8.5,
+     "measured": 7.3,
+     "error": 0.17
+    },
+    "first_token": {
+     "predicted": 206.3,
+     "measured": 289,
+     "error": -0.286
+    }
+   },
+   {
+    "prompt": 1024,
+    "concurrency": 32,
+    "throughput": {
+     "predicted": 3096.8,
+     "measured": 3492.2,
+     "error": -0.113
+    },
+    "time_per_token": {
+     "predicted": 10.0,
+     "measured": 8.8,
+     "error": 0.139
+    },
+    "first_token": {
+     "predicted": 324.7,
+     "measured": 402,
+     "error": -0.192
+    }
+   },
+   {
+    "prompt": 1024,
+    "concurrency": 64,
+    "throughput": {
+     "predicted": 4730.7,
+     "measured": 5287.4,
+     "error": -0.105
+    },
+    "time_per_token": {
+     "predicted": 13.0,
+     "measured": 11.6,
+     "error": 0.119
+    },
+    "first_token": {
+     "predicted": 571.1,
+     "measured": 542,
+     "error": 0.054
+    }
+   },
+   {
+    "prompt": 8192,
+    "concurrency": 1,
+    "throughput": {
+     "predicted": 128.6,
+     "measured": 150.0,
+     "error": -0.143
+    },
+    "time_per_token": {
+     "predicted": 7.6,
+     "measured": 6.5,
+     "error": 0.169
+    },
+    "first_token": {
+     "predicted": 189.3,
+     "measured": 219,
+     "error": -0.135
+    }
+   },
+   {
+    "prompt": 8192,
+    "concurrency": 8,
+    "throughput": {
+     "predicted": 654.8,
+     "measured": 745.6,
+     "error": -0.122
+    },
+    "time_per_token": {
+     "predicted": 11.3,
+     "measured": 9.9,
+     "error": 0.143
+    },
+    "first_token": {
+     "predicted": 941.5,
+     "measured": 849,
+     "error": 0.109
+    }
+   },
+   {
+    "prompt": 8192,
+    "concurrency": 32,
+    "throughput": {
+     "predicted": 1166.8,
+     "measured": 1310.0,
+     "error": -0.109
+    },
+    "time_per_token": {
+     "predicted": 26.4,
+     "measured": 23.6,
+     "error": 0.119
+    },
+    "first_token": {
+     "predicted": 1048.0,
+     "measured": 893,
+     "error": 0.174
+    }
+   }
+  ]
+ }
+}

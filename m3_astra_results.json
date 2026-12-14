@@ -1,0 +1,89 @@
+{
+ "astra_commit": "4ce9ecf",
+ "runs": [
+  {
+   "chips": 4,
+   "hop_ns": 936.25,
+   "link_gib_s": 400,
+   "bytes": 1048576,
+   "astra_ns": 19324
+  },
+  {
+   "chips": 4,
+   "hop_ns": 936.25,
+   "link_gib_s": 100,
+   "bytes": 1048576,
+   "astra_ns": 41296
+  },
+  {
+   "chips": 4,
+   "hop_ns": 5000,
+   "link_gib_s": 400,
+   "bytes": 1048576,
+   "astra_ns": 68092
+  },
+  {
+   "chips": 4,
+   "hop_ns": 5000,
+   "link_gib_s": 100,
+   "bytes": 1048576,
+   "astra_ns": 90064
+  },
+  {
+   "chips": 8,
+   "hop_ns": 936.25,
+   "link_gib_s": 400,
+   "bytes": 1048576,
+   "astra_ns": 35717
+  },
+  {
+   "chips": 8,
+   "hop_ns": 936.25,
+   "link_gib_s": 100,
+   "bytes": 1048576,
+   "astra_ns": 61337
+  },
+  {
+   "chips": 8,
+   "hop_ns": 5000,
+   "link_gib_s": 400,
+   "bytes": 1048576,
+   "astra_ns": 149509
+  },
+  {
+   "chips": 8,
+   "hop_ns": 5000,
+   "link_gib_s": 100,
+   "bytes": 1048576,
+   "astra_ns": 175129
+  },
+  {
+   "chips": 16,
+   "hop_ns": 936.25,
+   "link_gib_s": 400,
+   "bytes": 1048576,
+   "astra_ns": 66445
+  },
+  {
+   "chips": 16,
+   "hop_ns": 936.25,
+   "link_gib_s": 100,
+   "bytes": 1048576,
+   "astra_ns": 93925
+  },
+  {
+   "chips": 16,
+   "hop_ns": 5000,
+   "link_gib_s": 400,
+   "bytes": 1048576,
+   "astra_ns": 310285
+  },
+  {
+   "chips": 16,
+   "hop_ns": 5000,
+   "link_gib_s": 100,
+   "bytes": 1048576,
+   "astra_ns": 337765
+  }
+ ]
+}
